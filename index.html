@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latter Glory</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* === CYBERPUNK THEME VARIABLES === */
+:root {
+  --bg-dark: #020617;
+  --card-bg: rgba(15, 23, 42, 0.8);
+  --text-main: #E0F7FA;
+  --text-muted: #64748B;
+  --neon-cyan: #00F3FF;
+  --neon-blue: #0066FF;
+  --neon-rose: #F43F5E;
+  --glow: 0 0 15px rgba(0, 243, 255, 0.5);
+}
+
+/* === BASE STYLES === */
+body { margin: 0; background: var(--bg-dark); color: var(--text-main); font-family: 'Rajdhani', sans-serif; scroll-behavior: smooth; overflow-x: hidden; }
+/* Tech Grid Background */
+body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px); background-size: 40px 40px; z-index: -1; pointer-events: none; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px clamp(20px, 5vw, 40px); display: flex; flex-direction: column; gap: 60px; }
+
+/* === NAVIGATION === */
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid rgba(0, 243, 255, 0.2); }
+.nav strong { font-size: 28px; color: var(--neon-cyan); text-shadow: var(--glow); letter-spacing: 2px; text-transform: uppercase; }
+.nav nav { display: flex; gap: 24px; }
+.nav a { color: var(--text-main); text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; position: relative; }
+.nav a:hover { color: var(--neon-cyan); text-shadow: var(--glow); }
+.nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--neon-cyan); transition: width 0.3s; }
+.nav a:hover::after { width: 100%; }
+
+/* === HERO SECTION === */
+.hero { text-align: center; padding: 80px 40px; position: relative; border: 1px solid rgba(0, 243, 255, 0.3); background: linear-gradient(180deg, rgba(0,243,255,0.05) 0%, transparent 100%); }
+/* Angled corners effect */
+.hero::before, .hero::after { content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--neon-cyan); }
+.hero::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+.hero::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+.hero-tag { color: var(--neon-rose); font-weight: 700; letter-spacing: 4px; font-size: 14px; margin-bottom: 20px; display: block; text-transform: uppercase; }
+.hero h1 { font-size: clamp(40px, 6vw, 72px); margin: 0 0 24px; line-height: 1.1; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #fff; text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+.hero h1 span { color: var(--neon-cyan); text-shadow: var(--glow); }
+.hero p { font-size: 20px; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
+.btn { display: inline-block; padding: 16px 36px; font-weight: 700; text-decoration: none; transition: all 0.3s; font-size: 16px; text-transform: uppercase; letter-spacing: 2px; border: 2px solid var(--neon-cyan); position: relative; overflow: hidden; }
+.btn-primary { background: var(--neon-cyan); color: var(--bg-dark); box-shadow: var(--glow); }
+.btn-primary:hover { background: transparent; color: var(--neon-cyan); box-shadow: var(--glow); }
+.btn-secondary { color: var(--neon-cyan); background: transparent; margin-left: 12px; }
+.btn-secondary:hover { background: rgba(0, 243, 255, 0.1); box-shadow: var(--glow); }
+
+/* === SECTIONS === */
+.section-title { text-align: center; font-size: 36px; margin: 0 0 40px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+.section-title span { color: var(--neon-cyan); text-shadow: var(--glow); }
+
+/* === PRODUCTS === */
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.product-link { text-decoration: none; color: inherit; display: block; }
+.product-card { background: var(--card-bg); padding: 24px; text-align: center; border: 1px solid rgba(0, 243, 255, 0.2); transition: all 0.4s ease; position: relative; backdrop-filter: blur(10px); }
+/* Angled cut corners */
+.product-card { clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px); }
+.product-card:hover { transform: translateY(-5px); border-color: var(--neon-cyan); box-shadow: var(--glow); }
+.product-card img { width: 100%; height: 220px; object-fit: cover; margin-bottom: 20px; background: #000; border: 1px solid rgba(0, 243, 255, 0.1); }
+.product-card h3 { margin: 0 0 10px; font-size: 22px; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+.product-card p { color: var(--text-muted); font-size: 15px; line-height: 1.5; margin: 0; }
+.product-card .price { font-size: 26px; font-weight: 700; color: var(--neon-cyan); margin-top: 16px; display: block; text-shadow: var(--glow); }
+
+/* === STORES & ABOUT === */
+.stores-grid, .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.store-card, .stat-card { background: var(--card-bg); padding: 32px; border: 1px solid rgba(0, 243, 255, 0.2); backdrop-filter: blur(10px); clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px); }
+.store-card:hover, .stat-card:hover { border-color: var(--neon-cyan); box-shadow: var(--glow); }
+.store-card h3 { color: var(--neon-cyan); margin: 0 0 12px; font-size: 22px; text-transform: uppercase; letter-spacing: 1px; }
+.store-card p { color: var(--text-muted); margin: 0 0 8px; font-size: 16px; }
+.store-card .hours { color: var(--text-main); font-weight: 700; margin-top: 16px !important; }
+.stat-card h3 { font-size: 52px; color: var(--neon-cyan); margin: 0 0 8px; text-shadow: var(--glow); }
+.stat-card p { color: var(--text-muted); margin: 0; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* === CONTACT === */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.contact-info h3, .contact-form h3 { color: #fff; margin: 0 0 20px; font-size: 24px; text-transform: uppercase; letter-spacing: 1px; }
+.contact-info p { color: var(--text-muted); margin: 0 0 16px; font-size: 17px; }
+.contact-info strong { color: var(--neon-cyan); }
+.form-input, .form-textarea { width: 100%; padding: 16px; background: rgba(2, 6, 23, 0.8); border: 1px solid #334155; color: var(--neon-cyan); margin-bottom: 16px; font-size: 16px; box-sizing: border-box; font-family: inherit; transition: all 0.3s; text-transform: uppercase; }
+.form-input:focus, .form-textarea:focus { outline: none; border-color: var(--neon-cyan); box-shadow: var(--glow); }
+.form-textarea { height: 140px; resize: vertical; }
+
+/* === FOOTER & WHATSAPP === */
+.footer { text-align: center; padding: 40px 0; color: var(--text-muted); border-top: 1px solid rgba(0, 243, 255, 0.2); margin-top: 20px; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; }
+.whatsapp-btn { position: fixed; bottom: 30px; right: 30px; width: 64px; height: 64px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px rgba(37, 211, 102, 0.6); transition: transform 0.3s; z-index: 1000; }
+.whatsapp-btn:hover { transform: scale(1.15); }
+.whatsapp-btn svg { width: 34px; height: 34px; fill: #fff; }
+
+/* === MOBILE === */
+@media(max-width: 760px) {
+  .products, .stores-grid, .stats-grid, .contact-grid { grid-template-columns: 1fr; }
+  .nav { flex-direction: column; gap: 20px; text-align: center; }
+  .hero { padding: 40px 20px; }
+  .btn { width: 100%; box-sizing: border-box; margin: 8px 0 0 0; }
+  .btn-secondary { margin-left: 0; }
+}
+</style>
+</helmet>
+
+<div class="wrap">
+  <div class="nav">
+    <strong>Latter Glory</strong>
+    <nav><a href="#stores">Stores</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+
+  <div class="hero">
+    <span class="hero-tag">// SYSTEM ONLINE //</span>
+    <h1>Premium Laptops,<br>Desktops & <span>Printers</span></h1>
+    <p>Your one-stop shop for the best computing and printing solutions for home and office. Experience the future of tech today.</p>
+    <a href="#shop" class="btn btn-primary">Shop Now</a>
+    <a href="#stores" class="btn btn-secondary">Find a Store</a>
+  </div>
+
+  <section id="shop">
+    <h2 class="section-title">Available <span>Items</span></h2>
+    <div class="products">
+      <a href="product.html" class="product-link"><div class="product-card"><img src="images/laptop.jpg" alt="Laptop"><h3>Macbook Pro M2</h3><p>Premium Macbook Pro for work, school, and personal use.</p><span class="price">₦1,500,000</span></div></a>
+      <a href="desktop.html" class="product-link"><div class="product-card"><img src="images/hp-desktop.jpg" alt="Desktop"><h3>HP Elite Desktop Computer</h3><p>Intel Core i5 3.2 GHz, 8 GB RAM, 500 GB HDD, Keyboard & Mouse.</p><span class="price">₦2,000,000</span></div></a>
+      <a href="printer.html" class="product-link"><div class="product-card"><img src="images/epson-printer.jpg" alt="Printer"><h3>Epson WorkForce Pro WF-4834</h3><p>High-Speed Inkjet Printer, C11CJ05203.</p><span class="price">₦350,000</span></div></a>
+      <a href="product.html" class="product-link"><div class="product-card"><img src="images/hpprobook-laptop.jpg" alt="Laptop"><h3>HP ProBook 450 G10</h3><p>Business Laptop (15.6" FHD Anti-Glare, Intel 10-Core i5-1334U, 16GB RAM, 512GB SSD, Backlit KB).</p><span class="price">₦1,500,000</span></div></a>
+      <a href="desktop.html" class="product-link"><div class="product-card"><img src="images/desktop.jpg" alt="Desktop"><h3>DELL Optiplex 3050 Desktop PC</h3><p>Intel i5, 16GB RAM, 240GB SSD, 24" Monitor.</p><span class="price">₦2,000,000</span></div></a>
+      <a href="printer.html" class="product-link"><div class="product-card"><img src="images/hpmfp-printer.jpg" alt="Printer"><h3>HP LaserJet Enterprise MFP M430f</h3><p>Wireless Duplex Monochrome Laser Printer.</p><span class="price">₦350,000</span></div></a>
+      <a href="product.html" class="product-link"><div class="product-card"><img src="images/dell-laptop.jpg" alt="Laptop"><h3>Dell Latitude 5420</h3><p>Dell Latitude 5420 14" Core i7 3 GHz - SSD 256 GB - 16GB QWERTZ.</p><span class="price">₦1,500,000</span></div></a>
+      <a href="desktop.html" class="product-link"><div class="product-card"><img src="images/imac-desktop.jpg" alt="Desktop"><h3>Apple iMac 27</h3><p>Apple iMac 27-inch (2020).</p><span class="price">₦2,000,000</span></div></a>
+      <a href="printer.html" class="product-link"><div class="product-card"><img src="images/canon-printer.jpg" alt="Printer"><h3>Canon imageCLASS MF465dw</h3><p>Monochrome, Duplex Wireless Laser Printer, All-in-One with Scanner, Copy.</p><span class="price">₦350,000</span></div></a>
+      <a href="product.html" class="product-link"><div class="product-card"><img src="images/asus-laptop.jpg" alt="Laptop"><h3>ASUS ROG Strix G16</h3><p>ASUS ROG Strix G16 (2023) i9-13980HX 24-Core Gaming Laptop.</p><span class="price">₦1,500,000</span></div></a>
+      <a href="desktop.html" class="product-link"><div class="product-card"><img src="images/skytech-desktop.jpg" alt="Desktop"><h3>SkyTech King Gaming Desktop</h3><p>Ryzen 7 9800X3D 4.7 GHz, NVIDIA RTX 5080 16GB, 2TB Gen4 NVMe SSD, 32GB DDR5 RAM 6000 RGB, 850W Gold.</p><span class="price">₦2,000,000</span></div></a>
+      <a href="printer.html" class="product-link"><div class="product-card"><img src="images/hpdeskjet-printer.jpg" alt="Printer"><h3>HP Deskjet 2722E</h3><p>All-in-One - Instant Ink - print, scan, copy.</p><span class="price">₦350,000</span></div></a>
+    </div>
+  </section>
+
+  <section id="stores">
+    <h2 class="section-title">Visit Our <span>Stores</span></h2>
+    <div class="stores-grid">
+      <div class="store-card"><h3>Ikeja Branch</h3><p>6 Adepele St, Computer Village, Ikeja, Lagos</p><p>Phone: +2348030739425</p><p class="hours">Mon - Fri: 9:00 AM - 8:00 PM</p></div>
+      
+      
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About <span>Latter Glory</span></h2>
+    <p style="text-align:center; color: var(--text-muted); font-size: 18px; max-width: 700px; margin: 0 auto 40px; line-height: 1.6;">We are dedicated to providing the best technology solutions for businesses and individuals. With over 10 years of experience, we ensure you get the right tools for your needs.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><h3>10+</h3><p>Years Experience</p></div>
+      <div class="stat-card"><h3>5000+</h3><p>Happy Clients</p></div>
+      <div class="stat-card"><h3>3</h3><p>Store Locations</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Get in <span>Touch</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Info</h3>
+        <p><strong>Email:</strong> latterglory@gmail.com</p>
+        <p><strong>Phone:</strong> +2348030739425</p>
+        <p><strong>Address:</strong>6 Adepele St, Computer Village, Ikeja, Lagos</p>
+      </div>
+      <div class="contact-form">
+        <h3>Send a Message</h3>
+        <input type="text" placeholder="Your Name" class="form-input">
+        <input type="email" placeholder="Your Email" class="form-input">
+        <textarea placeholder="Your Message" class="form-textarea"></textarea>
+        <a href="mailto:latterglory@gmail.com" class="btn btn-primary" style="width:100%; box-sizing:border-box; text-align:center;">Send Message</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">&copy; 2026 Latter Glory. All rights reserved.</footer>
+</div>
+
+<a href="https://wa.me/2348030739425" class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>
